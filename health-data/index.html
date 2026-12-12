@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Health data sprints</title>
+<meta name="description" content="Fixed-price sprints that connect health apps to Apple Health, Android Health Connect and hospital records, in 1 to 4 weeks. By Ravil Khusainov.">
+<meta property="og:title" content="Health data sprints">
+<meta property="og:description" content="Health data in your app, built in 1 to 4 weeks at a fixed price.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--ink:light-dark(#141210,#f1ede7);--soft:light-dark(#5b554e,#b5ada3);--panel:light-dark(#ffffff,#221f1c);--line:light-dark(#141210,#f1ede7);--rule:light-dark(#cfc9c1,#3a3530);--brick:#c8371e;--brick2:light-dark(#a82a14,#e2563c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 "Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-weight:800;line-height:1.05;margin:0}
+h1{font-size:clamp(34px,5.2vw,54px);letter-spacing:-.02em}
+h2{font-size:clamp(28px,3.6vw,40px);letter-spacing:-.01em;margin-bottom:12px}
+h3{font-size:20px;line-height:1.2}
+p{margin:0 0 12px;max-width:66ch}
+.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding-block:12px}
+nav b{font-weight:800;font-size:17px;margin-right:auto}
+nav a{text-decoration:none;font-weight:500;padding:8px 2px}
+nav a:hover{color:var(--brick2)}
+.cta{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;background:var(--brick);color:#fff;font-weight:700;text-decoration:none;border:0;font:inherit;font-weight:700;cursor:pointer}
+.cta:hover{background:var(--brick2)}
+nav .cta{min-height:40px;padding:0 14px;color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center}
+.lead{font-size:clamp(18px,1.6vw,20px);color:var(--soft);margin-top:18px}
+.facts{display:flex;flex-wrap:wrap;gap:10px 28px;margin:24px 0 28px;padding:14px 0;border-block:1px solid var(--rule)}
+.facts div{font-size:14px;color:var(--soft)}.facts strong{display:block;font-size:22px;color:var(--ink)}
+.art{background:var(--panel);border:2px solid var(--line);aspect-ratio:1.15}
+.art svg{display:block;width:100%;height:100%}
+.who{background:var(--panel);border-block:2px solid var(--line)}
+.who .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px)}
+.who ul{margin:0;padding:0;list-style:none}
+.who li{padding:14px 0 14px 28px;border-bottom:1px solid var(--rule);position:relative}
+.who li::before{content:"";position:absolute;left:0;top:22px;width:12px;height:12px;background:var(--brick)}
+table{width:100%;border-collapse:collapse;background:var(--panel);border:2px solid var(--line)}
+th,td{text-align:left;vertical-align:top;padding:16px 18px;border-bottom:1px solid var(--rule)}
+th{font-size:14px;font-weight:700;border-bottom:2px solid var(--line)}
+td.n{font-weight:800;font-size:19px;white-space:nowrap}
+td.p{font-weight:800;font-size:24px;color:var(--brick2);white-space:nowrap}
+td.t{white-space:nowrap;font-weight:500}
+tr:last-child td{border-bottom:0}
+.note{font-size:15px;color:var(--soft);margin-top:14px}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:2px solid var(--line);margin-top:20px}
+.steps div{padding:18px 18px 0 0;border-right:1px solid var(--rule);margin-right:18px}
+.steps div:last-child{border-right:0}
+.steps i{display:block;font-style:normal;font-weight:800;color:var(--brick2);font-size:15px;margin-bottom:6px}
+.out{margin-top:28px;padding:16px 18px;background:var(--panel);border-left:6px solid var(--ink)}
+.about{background:var(--ink);color:var(--bg)}
+.about .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(20px,4vw,56px)}
+.about .soft{color:light-dark(#b5ada3,#5b554e)}
+.about ul{margin:0;padding:0;list-style:none}
+.about li{padding:14px 0;border-bottom:1px solid light-dark(#3a3530,#cfc9c1)}
+.faq dl{margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 40px}
+.faq dt{font-weight:800;font-size:19px;margin-bottom:6px}.faq dd{margin:0;color:var(--soft)}
+.contact{background:var(--brick);color:#fff}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(20px,4vw,56px);align-items:start}
+.contact p{color:#fde5df}
+form{background:var(--panel);color:var(--ink);padding:clamp(18px,3vw,28px);border:2px solid #141210;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+form .full{grid-column:1/-1}
+label{display:block;font-size:14px;font-weight:700;margin-bottom:6px}
+input,select,textarea{width:100%;font:inherit;font-size:16px;padding:11px 12px;min-height:46px;border:1.5px solid var(--rule);background:var(--bg);color:var(--ink);border-radius:0}
+textarea{min-height:120px;resize:vertical}
+input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--brick);outline-offset:2px}
+.contact a:focus-visible,.contact button:focus-visible{outline-color:#fff}
+#msg{font-weight:700;min-height:24px;margin:0}
+#msg.err{color:var(--brick2)}
+.alt{color:#fff;font-weight:700}
+.alt a{color:#fff}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+.ghost{min-height:44px;padding:0 16px;border:2px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+.scroll{overflow-x:auto}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+footer{padding-block:24px;border-top:2px solid var(--line);font-size:14px;color:var(--soft)}
+@media(max-width:860px){.hero .wrap,.who .wrap,.about .wrap,.contact .wrap{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.steps div:nth-child(2){border-right:0}.faq dl{grid-template-columns:minmax(0,1fr)}nav a.l{display:none}}
+@media(max-width:520px){form{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:minmax(0,1fr)}.steps div{border-right:0;margin-right:0;border-bottom:1px solid var(--rule);padding-bottom:16px}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:4px 14px;padding-inline-start:8em;text-align:start;white-space:normal}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;font-size:13px;font-weight:700;color:var(--soft)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<nav><div class="wrap"><b>Health data sprints</b><a class="l" href="#packages">Packages</a><a class="l" href="#how">How it works</a><a class="l" href="#faq">Questions</a><a class="cta" href="#contact">Get in touch</a></div></nav>
+
+<header class="band hero"><div class="wrap">
+  <div>
+    <h1>Health data in your app, built in 1 to 4 weeks at a fixed price</h1>
+    <p class="lead">I connect health apps to Apple Health, Android Health Connect and hospital records. You get working, review-ready code in your own repository, not a monthly data API bill or an open-ended agency project.</p>
+    <div class="facts">
+      <div><strong>3</strong>fixed-price packages</div>
+      <div><strong>1 to 4 weeks</strong>from scope to handover</div>
+      <div><strong>Weekly</strong>test builds you can try</div>
+    </div>
+    <a class="cta" href="#contact">Tell me about your app</a>
+  </div>
+  <div class="art" aria-label="Illustration: a phone with Apple Health, a watch with Health Connect and a hospital record all feeding your backend">
+    <svg viewBox="0 0 460 400" role="img" aria-hidden="true">
+      <defs>
+        <linearGradient id="scr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2522"/><stop offset="1" stop-color="#141210"/></linearGradient>
+        <linearGradient id="srv" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e2563c"/><stop offset="1" stop-color="#a82a14"/></linearGradient>
+      </defs>
+      <g fill="none" stroke="var(--rule)" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round">
+        <path d="M138 150 C 210 150, 230 250, 300 262"/>
+        <path d="M150 316 C 210 316, 240 290, 300 284"/>
+        <path d="M352 120 C 352 170, 360 200, 360 232"/>
+      </g>
+      <g fill="var(--brick)"><circle cx="220" cy="208" r="5"/><circle cx="232" cy="300" r="5"/><circle cx="356" cy="182" r="5"/></g>
+      <ellipse cx="96" cy="262" rx="58" ry="8" fill="var(--rule)"/>
+      <rect x="44" y="40" width="104" height="214" rx="18" fill="#141210"/>
+      <rect x="51" y="48" width="90" height="198" rx="12" fill="url(#scr)"/>
+      <rect x="80" y="54" width="32" height="8" rx="4" fill="#000"/>
+      <text x="60" y="86" fill="#f1ede7" font-size="11" font-weight="700" font-family="Schibsted Grotesk,sans-serif">Apple Health</text>
+      <path d="M66 112c0-8 10-12 16-4 6-8 16-4 16 4 0 10-16 18-16 18s-16-8-16-18z" fill="#e2563c"/>
+      <text x="104" y="124" fill="#f1ede7" font-size="13" font-weight="800" font-family="Schibsted Grotesk,sans-serif">72</text>
+      <polyline points="60,170 74,170 80,156 88,184 94,164 100,170 132,170" fill="none" stroke="#e2563c" stroke-width="2.5" stroke-linejoin="round"/>
+      <g fill="#3a3530"><rect x="60" y="196" width="72" height="8" rx="4"/><rect x="60" y="212" width="50" height="8" rx="4"/></g>
+      <rect x="60" y="196" width="52" height="8" rx="4" fill="#f1ede7"/>
+      <rect x="84" y="282" width="30" height="74" rx="6" fill="var(--soft)"/>
+      <rect x="64" y="290" width="70" height="58" rx="16" fill="#141210"/>
+      <rect x="70" y="296" width="58" height="46" rx="11" fill="url(#scr)"/>
+      <circle cx="99" cy="319" r="14" fill="none" stroke="#3a3530" stroke-width="5"/>
+      <path d="M99 305 a14 14 0 0 1 12 21" fill="none" stroke="#e2563c" stroke-width="5" stroke-linecap="round"/>
+      <rect x="134" y="306" width="5" height="14" rx="2" fill="#5b554e"/>
+      <text x="56" y="384" fill="var(--soft)" font-size="13" font-weight="700" font-family="Schibsted Grotesk,sans-serif">Health Connect</text>
+      <g transform="rotate(4 352 76)">
+        <rect x="290" y="28" width="124" height="96" fill="var(--bg)" stroke="var(--line)" stroke-width="2"/>
+        <rect x="290" y="28" width="124" height="22" fill="var(--ink)"/>
+        <text x="300" y="44" fill="var(--bg)" font-size="11" font-weight="700" font-family="Schibsted Grotesk,sans-serif">Patient record</text>
+        <path d="M392 58h8v8h8v8h-8v8h-8v-8h-8v-8h8z" fill="var(--brick)"/>
+        <g fill="var(--rule)"><rect x="300" y="62" width="70" height="7"/><rect x="300" y="76" width="56" height="7"/><rect x="300" y="90" width="76" height="7"/><rect x="300" y="104" width="44" height="7"/></g>
+      </g>
+      <text x="300" y="146" fill="var(--soft)" font-size="13" font-weight="700" font-family="Schibsted Grotesk,sans-serif">SMART on FHIR</text>
+      <ellipse cx="362" cy="350" rx="72" ry="9" fill="var(--rule)"/>
+      <rect x="300" y="236" width="124" height="110" fill="url(#srv)"/>
+      <rect x="300" y="236" width="10" height="110" fill="#000" opacity=".18"/>
+      <g fill="#fff" opacity=".9"><rect x="320" y="256" width="84" height="16"/><rect x="320" y="282" width="84" height="16"/><rect x="320" y="308" width="84" height="16"/></g>
+      <g fill="var(--brick)"><circle cx="330" cy="264" r="3"/><circle cx="330" cy="290" r="3"/><circle cx="330" cy="316" r="3"/></g>
+      <text x="300" y="376" fill="var(--ink)" font-size="15" font-weight="800" font-family="Schibsted Grotesk,sans-serif">Your backend</text>
+    </svg>
+  </div>
+</div></header>
+
+<section class="band who"><div class="wrap">
+  <div>
+    <h2>Built for digital-health and fitness startups</h2>
+    <p>You need health data in your app and want it built by someone who has shipped it before, on a written scope with a price that won't move.</p>
+  </div>
+  <ul>
+    <li>You need steps, sleep, heart rate or workouts from Apple Health and Health Connect, synced to your backend.</li>
+    <li>You want patients to bring their own hospital records into the app.</li>
+    <li>You want a plan checked before you commit engineering time to it.</li>
+  </ul>
+</div></section>
+
+<section class="band" id="packages"><div class="wrap">
+  <h2>Three packages, each with a fixed price</h2>
+  <p>Pick the one that matches where you are. Every package starts from a one-page written scope.</p>
+  <div class="scroll" style="margin-top:20px"><table class="stack">
+    <thead><tr><th>Package</th><th>What you get</th><th>Time</th><th>Price (USD)</th></tr></thead>
+    <tbody id="pk"></tbody>
+  </table></div>
+  <p class="note">The plan fee counts toward a sprint booked within 30 days.</p>
+</div></section>
+
+<section class="band" id="how" style="padding-top:0"><div class="wrap">
+  <h2>How a sprint runs</h2>
+  <p>A written scope, a fixed price and a working build to try every week.</p>
+  <div class="steps" id="st"></div>
+  <div class="out"><strong>Not included:</strong> per-hospital connection fees and go-live with each health system, HIPAA audits, backend hosting, and design beyond the permission and sync screens.</div>
+</div></section>
+
+<section class="band about"><div class="wrap">
+  <div>
+    <h2>Ravil Khusainov</h2>
+    <p class="soft">Independent iOS, watchOS and Android developer who also builds the backend. I work from Yerevan, Armenia (UTC+4).</p>
+  </div>
+  <ul>
+    <li><strong>Health work:</strong> I built Apple Health and Health Connect sync, SMART on FHIR patient launch and patient data export for a production health and mobility app on iOS, Android, Wear OS and the web.</li>
+    <li><strong>My own apps:</strong> KettleForge, on the App Store, counts kettlebell reps from the camera on the device and saves workouts to Apple Health.</li>
+  </ul>
+</div></section>
+
+<section class="band faq" id="faq"><div class="wrap">
+  <h2>Common questions</h2>
+  <dl style="margin-top:20px">
+    <div><dt>Who owns the code?</dt><dd>You do. Everything is delivered in your own repository, with short docs.</dd></div>
+    <div><dt>Do you need real patient data?</dt><dd>No. Hospital-record work is built and tested against the Epic and Oracle Health sandboxes. Going live with each health system is a separate step, with its own fees.</dd></div>
+  </dl>
+</div></section>
+
+<section class="band contact" id="contact"><div class="wrap">
+  <div>
+    <h2>Tell me about your app</h2>
+    <p>Send a few lines on what you're building and the data you need. I reply with whether a sprint fits and which one, and we set up a 30-minute call.</p>
+    <p class="alt" id="alt"></p>
+  </div>
+  <form id="f" novalidate>
+    <div><label for="nm">Your name</label><input id="nm" autocomplete="name" required></div>
+    <div><label for="em">Work email</label><input id="em" type="email" autocomplete="email" required></div>
+    <div><label for="co">Company</label><input id="co" autocomplete="organization"></div>
+    <div><label for="pkg">Interested in</label><select id="pkg"><option>Not sure yet</option><option>Health data plan</option><option>Wearable sync</option><option>Hospital records (EHR)</option></select></div>
+    <div class="full"><label for="tx">What are you building, and what data do you need?</label><textarea id="tx" required></textarea></div>
+    <div class="hp" aria-hidden="true"><label for="web">Leave this empty</label><input id="web" tabindex="-1" autocomplete="off"></div>
+    <div class="full row" style="margin:0"><button class="cta" id="go" type="submit">Send enquiry</button><p id="msg" role="status"></p></div>
+  </form>
+</div></section>
+
+<footer class="band" style="padding-block:24px"><div class="wrap">Health data sprints · Ravil Khusainov · fixed-price health data integration</div></footer>
+
+<script>
+{
+// ---- Fill these in before you put the page online ----
+// FORM_ENDPOINT: the address your form service gives you (for example a Formspree form address).
+// BOOKING: your booking page, starting with https://
+// EMAIL: the address enquiries can also go to.
+const FORM_ENDPOINT = "https://formspree.io/f/mljnjazb";
+const BOOKING = "https://calendar.app.google/RhdX1EESZtyevqgV8";
+const EMAIL = "help+sprints@partof.team";
+// -------------------------------------------------------
+
+const packs = [
+  ["Health data plan","A written plan: which data types to read and write, how they map between Apple Health, Health Connect and FHIR, the permission screens, and the App Store and Google Play review risks","1 week","$1,500"],
+  ["Wearable sync","Apple Health and Health Connect read and write for agreed data types, background sync to your backend, permission flows, tests, ready for app review","3 weeks","$6,000"],
+  ["Hospital records (EHR)","SMART on FHIR patient launch against Epic and Oracle Health (Cerner) sandboxes, reading the patient's records, mapping them into your data model, and a patient data export","4 weeks","$12,000"]
+];
+const steps = [
+  ["Call","A 30-minute call to understand your app and the data you need."],
+  ["Scope","A one-page scope with the price; 50% is paid up front and 50% on delivery."],
+  ["Weekly builds","A test build every week, through TestFlight and Google Play internal testing."],
+  ["Handover","Code in your repository, short docs, and two weeks of fixes after delivery."]
+];
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+document.getElementById("pk").innerHTML = packs.map(p => `<tr><td class="n">${p[0]}</td><td>${p[1]}</td><td class="t">${p[2]}</td><td class="p">${p[3]}</td></tr>`).join("");
+document.getElementById("st").innerHTML = steps.map(s => `<div><i>${s[0]}</i>${s[1]}</div>`).join("");
+
+const bits = [];
+if (/^https:\/\//.test(BOOKING)) bits.push(`Or <a href="${esc(BOOKING)}">book a call directly</a>.`);
+if (EMAIL) bits.push(`You can also write to <a href="mailto:${esc(EMAIL)}">${esc(EMAIL)}</a>.`);
+document.getElementById("alt").innerHTML = bits.join(" ");
+
+const f = document.getElementById("f"), msg = document.getElementById("msg"), go = document.getElementById("go");
+const say = (t, err) => { msg.textContent = t; msg.className = err ? "err" : ""; };
+
+f.addEventListener("submit", async e => {
+  e.preventDefault();
+  const v = id => document.getElementById(id).value.trim();
+  if (v("web")) return; // spam trap
+  const data = { name: v("nm"), email: v("em"), company: v("co"), package: v("pkg"), message: v("tx"), _subject: "Health data sprint enquiry" };
+  if (!data.name || !data.message || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) { say("Please add your name, a valid email and a few lines about your app.", true); return; }
+  if (!FORM_ENDPOINT) {
+    if (EMAIL) {
+      const body = `Name: ${data.name}\nEmail: ${data.email}\nCompany: ${data.company}\nInterested in: ${data.package}\n\n${data.message}`;
+      location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(data._subject)}&body=${encodeURIComponent(body)}`;
+      say("Your email app should open with the enquiry ready to send.");
+    } else say("The form isn't connected yet.", true);
+    return;
+  }
+  go.disabled = true; say("Sending…");
+  try {
+    const r = await fetch(FORM_ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(data) });
+    if (!r.ok) throw new Error(r.status);
+    f.reset(); say("Thanks, your enquiry was sent. I'll reply by email.");
+  } catch (err) {
+    say(EMAIL ? `That didn't send. Please try again, or write to ${EMAIL}.` : "That didn't send. Please try again in a moment.", true);
+  } finally { go.disabled = false; }
+});
+}
+</script>
+
+</body>
+</html>
