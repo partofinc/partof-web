@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IoT project sprints</title>
+<meta name="description" content="Fixed-price sprints for connected devices: a device plan, a Bluetooth companion app, or a device backend with a live dashboard, in 1 to 5 weeks. By Ravil Khusainov.">
+<meta property="og:title" content="IoT project sprints">
+<meta property="og:description" content="The app and dashboard for your device, built in 1 to 5 weeks at a fixed price.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--ink:light-dark(#141210,#f1ede7);--soft:light-dark(#5b554e,#b5ada3);--panel:light-dark(#ffffff,#221f1c);--line:light-dark(#141210,#f1ede7);--rule:light-dark(#cfc9c1,#3a3530);--brick:#c8371e;--brick2:light-dark(#a82a14,#e2563c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 "Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-weight:800;line-height:1.05;margin:0}
+h1{font-size:clamp(34px,5.2vw,54px);letter-spacing:-.02em}
+h2{font-size:clamp(28px,3.6vw,40px);letter-spacing:-.01em;margin-bottom:12px}
+h3{font-size:20px;line-height:1.2}
+p{margin:0 0 12px;max-width:66ch}
+.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding-block:12px}
+nav b{font-weight:800;font-size:17px;margin-right:auto}
+nav a{text-decoration:none;font-weight:500;padding:8px 2px}
+nav a:hover{color:var(--brick2)}
+.cta{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;background:var(--brick);color:#fff;font-weight:700;text-decoration:none;border:0;font:inherit;font-weight:700;cursor:pointer}
+.cta:hover{background:var(--brick2)}
+nav .cta{min-height:40px;padding:0 14px;color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center}
+.lead{font-size:clamp(18px,1.6vw,20px);color:var(--soft);margin-top:18px}
+.facts{display:flex;flex-wrap:wrap;gap:10px 28px;margin:24px 0 28px;padding:14px 0;border-block:1px solid var(--rule)}
+.facts div{font-size:14px;color:var(--soft)}.facts strong{display:block;font-size:22px;color:var(--ink)}
+.art{background:var(--panel);border:2px solid var(--line);aspect-ratio:1.15}
+.out+.out{margin-top:14px}
+.art svg{display:block;width:100%;height:100%}
+.who{background:var(--panel);border-block:2px solid var(--line)}
+.who .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px)}
+.who ul{margin:0;padding:0;list-style:none}
+.who li{padding:14px 0 14px 28px;border-bottom:1px solid var(--rule);position:relative}
+.who li::before{content:"";position:absolute;left:0;top:22px;width:12px;height:12px;background:var(--brick)}
+table{width:100%;border-collapse:collapse;background:var(--panel);border:2px solid var(--line)}
+th,td{text-align:left;vertical-align:top;padding:16px 18px;border-bottom:1px solid var(--rule)}
+th{font-size:14px;font-weight:700;border-bottom:2px solid var(--line)}
+td.n{font-weight:800;font-size:19px;white-space:nowrap}
+td.p{font-weight:800;font-size:24px;color:var(--brick2);white-space:nowrap}
+td.t{white-space:nowrap;font-weight:500}
+tr:last-child td{border-bottom:0}
+.note{font-size:15px;color:var(--soft);margin-top:14px}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:2px solid var(--line);margin-top:20px}
+.steps div{padding:18px 18px 0 0;border-right:1px solid var(--rule);margin-right:18px}
+.steps div:last-child{border-right:0}
+.steps i{display:block;font-style:normal;font-weight:800;color:var(--brick2);font-size:15px;margin-bottom:6px}
+.out{margin-top:28px;padding:16px 18px;background:var(--panel);border-left:6px solid var(--ink)}
+.about{background:var(--ink);color:var(--bg)}
+.about .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(20px,4vw,56px)}
+.about .soft{color:light-dark(#b5ada3,#5b554e)}
+.about ul{margin:0;padding:0;list-style:none}
+.about li{padding:14px 0;border-bottom:1px solid light-dark(#3a3530,#cfc9c1)}
+.faq dl{margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 40px}
+.faq dt{font-weight:800;font-size:19px;margin-bottom:6px}.faq dd{margin:0;color:var(--soft)}
+.contact{background:var(--brick);color:#fff}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(20px,4vw,56px);align-items:start}
+.contact p{color:#fde5df}
+form{background:var(--panel);color:var(--ink);padding:clamp(18px,3vw,28px);border:2px solid #141210;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+form .full{grid-column:1/-1}
+label{display:block;font-size:14px;font-weight:700;margin-bottom:6px}
+input,select,textarea{width:100%;font:inherit;font-size:16px;padding:11px 12px;min-height:46px;border:1.5px solid var(--rule);background:var(--bg);color:var(--ink);border-radius:0}
+textarea{min-height:120px;resize:vertical}
+input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--brick);outline-offset:2px}
+.contact a:focus-visible,.contact button:focus-visible{outline-color:#fff}
+#msg{font-weight:700;min-height:24px;margin:0}
+#msg.err{color:var(--brick2)}
+.alt{color:#fff;font-weight:700}
+.alt a{color:#fff}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+.ghost{min-height:44px;padding:0 16px;border:2px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+.scroll{overflow-x:auto}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+footer{padding-block:24px;border-top:2px solid var(--line);font-size:14px;color:var(--soft)}
+@media(max-width:860px){.hero .wrap,.who .wrap,.about .wrap,.contact .wrap{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.steps div:nth-child(2){border-right:0}.faq dl{grid-template-columns:minmax(0,1fr)}nav a.l{display:none}}
+@media(max-width:520px){form{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:minmax(0,1fr)}.steps div{border-right:0;margin-right:0;border-bottom:1px solid var(--rule);padding-bottom:16px}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:4px 14px;padding-inline-start:8em;text-align:start;white-space:normal}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;font-size:13px;font-weight:700;color:var(--soft)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<nav><div class="wrap"><b>IoT project sprints</b><a class="l" href="#packages">Packages</a><a class="l" href="#how">How it works</a><a class="l" href="#faq">Questions</a><a class="cta" href="#contact">Get a quote</a></div></nav>
+
+<header class="band hero"><div class="wrap">
+  <div>
+    <h1>The app and dashboard for your device, built in 1 to 5 weeks at a fixed price</h1>
+    <p class="lead">You make the hardware. I build the software your customers and your team see: the Bluetooth companion app, the backend that takes in device data, and the live dashboard. It all ships as review-ready code in your own repository.</p>
+    <div class="facts">
+      <div><strong>3</strong>fixed-price packages</div>
+      <div><strong>1 to 5 weeks</strong>from scope to handover</div>
+      <div><strong>Weekly</strong>builds you can try</div>
+    </div>
+    <a class="cta" href="#contact">Tell me about your device</a>
+  </div>
+  <div class="art" role="img" aria-label="Illustration: a sensor device connected by Bluetooth to a phone app, which shows live readings, and online to a dashboard of devices">
+    <svg viewBox="0 0 460 400" aria-hidden="true" font-family="Schibsted Grotesk,sans-serif">
+      <defs>
+        <linearGradient id="scr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2522"/><stop offset="1" stop-color="#141210"/></linearGradient>
+        <linearGradient id="dev" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e2563c"/><stop offset="1" stop-color="#a82a14"/></linearGradient>
+      </defs>
+      <g fill="none" stroke="var(--rule)" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round">
+        <path d="M192 122 C 226 112, 238 112, 268 116"/>
+        <path d="M150 214 C 150 250, 140 284, 160 300"/>
+        <path d="M322 236 C 322 250, 322 254, 322 262"/>
+      </g>
+      <g fill="var(--brick)"><circle cx="230" cy="114" r="5"/><circle cx="149.500" cy="250" r="5"/></g>
+      <ellipse cx="112" cy="206" rx="82" ry="9" fill="var(--rule)"/>
+      <rect x="160" y="38" width="9" height="56" rx="4.5" fill="#5b554e"/><circle cx="164.500" cy="38" r="7" fill="#7d756b"/>
+      <path d="M180 30a22 22 0 0 1 0 30M191 21a36 36 0 0 1 0 48" fill="none" stroke="var(--brick)" stroke-width="4" stroke-linecap="round"/>
+      <rect x="34" y="78" width="156" height="126" rx="16" fill="url(#dev)"/>
+      <path d="M34 178h156v10a16 16 0 0 1-16 16H50a16 16 0 0 1-16-16z" fill="#000" opacity=".2"/>
+      <rect x="50" y="94" width="84" height="54" rx="6" fill="url(#scr)"/>
+      <text x="60" y="129" fill="#f1ede7" font-size="24" font-weight="800">21.4°</text>
+      <circle cx="163" cy="105" r="7" fill="#fff"/><circle cx="163" cy="105" r="3.500" fill="var(--brick)"/>
+      <g fill="#000" opacity=".28"><rect x="150" y="124" width="26" height="4" rx="2"/><rect x="150" y="133" width="26" height="4" rx="2"/><rect x="150" y="142" width="26" height="4" rx="2"/></g>
+      <g fill="#fff" opacity=".9"><circle cx="58" cy="165" r="4"/><circle cx="74" cy="165" r="4"/><circle cx="90" cy="165" r="4"/></g>
+      <text x="34" y="236" fill="var(--ink)" font-size="15" font-weight="800">Your device</text>
+      <rect x="272" y="22" width="104" height="214" rx="18" fill="#141210" stroke="#5b554e"/>
+      <rect x="279" y="30" width="90" height="198" rx="12" fill="url(#scr)"/>
+      <rect x="308" y="36" width="32" height="8" rx="4" fill="#000"/>
+      <text x="288" y="68" fill="#f1ede7" font-size="12" font-weight="700">Sensor 07</text>
+      <circle cx="292" cy="80" r="3.500" fill="#e2563c"/><text x="300" y="84" fill="#b5ada3" font-size="10.500" font-weight="500">Connected</text>
+      <text x="288" y="122" fill="#f1ede7" font-size="28" font-weight="800">21.4°</text>
+      <polyline points="288,152 298,148 308,151 318,142 328,145 338,136 348,139 360,132" fill="none" stroke="#e2563c" stroke-width="2.500" stroke-linejoin="round" stroke-linecap="round"/>
+      <text x="288" y="184" fill="#b5ada3" font-size="10.500" font-weight="500">Updating, 64%</text>
+      <rect x="288" y="192" width="72" height="8" rx="4" fill="#3a3530"/><rect x="288" y="192" width="46" height="8" rx="4" fill="#f1ede7"/>
+      <text x="386" y="130" fill="var(--soft)" font-size="13" font-weight="700">The app</text>
+      <rect x="166" y="266" width="258" height="104" fill="var(--bg)" stroke="var(--line)" stroke-width="2"/>
+      <rect x="166" y="266" width="258" height="20" fill="var(--ink)"/>
+      <text x="176" y="280" fill="var(--bg)" font-size="11" font-weight="700">All devices</text>
+      <g fill="var(--rule)"><rect x="190" y="299" width="62" height="7"/><rect x="190" y="317" width="48" height="7"/><rect x="190" y="335" width="66" height="7"/><rect x="190" y="353" width="54" height="7"/></g>
+      <g fill="var(--soft)"><circle cx="180" cy="302.500" r="4"/><circle cx="180" cy="320.500" r="4"/><circle cx="180" cy="356.500" r="4"/></g><circle cx="180" cy="338.500" r="5" fill="var(--brick)"/>
+      <g fill="var(--rule)"><rect x="284" y="334" width="14" height="26"/><rect x="304" y="322" width="14" height="38"/><rect x="324" y="328" width="14" height="32"/><rect x="344" y="312" width="14" height="48"/><rect x="364" y="318" width="14" height="42"/></g><rect x="384" y="300" width="14" height="60" fill="var(--brick)"/>
+      <text x="34" y="340" fill="var(--soft)" font-size="13" font-weight="700">The dashboard</text>
+    </svg>
+  </div>
+</div></header>
+
+<section class="band who"><div class="wrap">
+  <div>
+    <h2>Built for hardware teams without an app team</h2>
+    <p>Your device works on the bench, and the software around it is what stands between you and customers. You want it built on a written scope, with a price that won't move.</p>
+  </div>
+  <ul>
+    <li>You have a working prototype or dev kit, and customers need an app to set it up and use it.</li>
+    <li>Your devices already send data, and you need somewhere to store it, watch it and get alerts.</li>
+    <li>You want the split between device, app and cloud checked before you commit engineering time to it.</li>
+  </ul>
+</div></section>
+
+<section class="band" id="packages"><div class="wrap">
+  <h2>Three packages, each with a fixed price</h2>
+  <p>Pick the one that matches where you are. Every package starts from a one-page written scope.</p>
+  <div class="scroll" style="margin-top:20px"><table class="stack">
+    <thead><tr><th>Package</th><th>What you get</th><th>Time</th><th>Price (USD)</th></tr></thead>
+    <tbody id="pk"></tbody>
+  </table></div>
+  <p class="note">The plan fee counts toward a sprint booked within 30 days.</p>
+  <div class="out"><strong>Add firmware updates over Bluetooth:</strong> $3,500 and one more week on top of the companion app. The app sends the new version, picks up again after a dropped connection and confirms that it installed. Your device needs a bootloader that accepts updates.</div>
+  <div class="out"><strong>Need something else?</strong> Describe it in the form, and I'll quote it as its own sprint with its own fixed price.</div>
+</div></section>
+
+<section class="band" id="how" style="padding-top:0"><div class="wrap">
+  <h2>How a sprint runs</h2>
+  <p>A written scope, a fixed price and something new to try every week.</p>
+  <div class="steps" id="st"></div>
+  <div class="out"><strong>Not included:</strong> circuit boards and enclosures, the firmware on your device, radio and safety certification such as FCC and CE, SIM cards and data plans, and fees for cloud hosting or device platforms.</div>
+</div></section>
+
+<section class="band about"><div class="wrap">
+  <div>
+    <h2>Ravil Khusainov</h2>
+    <p class="soft">Independent iOS, watchOS and Android developer who also builds the backend. I work from Yerevan, Armenia (UTC+4).</p>
+  </div>
+  <ul>
+    <li><strong>Connected devices:</strong> I built the backend that takes in data from sensor-equipped mobility devices, and the iPhone, iPad and web apps around it, for a production health product.</li>
+    <li><strong>Device fleets:</strong> I build iPad and web dashboards over telemetry from a fleet of connected devices, with battery, location and usage analytics.</li>
+    <li><strong>Bluetooth:</strong> I've written iPhone code that finds nearby devices and sends them new firmware, tested on real ESP32 hardware.</li>
+  </ul>
+</div></section>
+
+<section class="band faq" id="faq"><div class="wrap">
+  <h2>Common questions</h2>
+  <dl style="margin-top:20px">
+    <div><dt>Who owns the code?</dt><dd>You do. Everything is delivered in your own repository, with short docs.</dd></div>
+    <div><dt>What do you need from us?</dt><dd>Two working units or dev kits, and the protocol your device speaks, even if it's a rough draft. Until the hardware arrives, I test against a stand-in that behaves like your device.</dd></div>
+    <div><dt>Does the companion app cover Android?</dt><dd>The package is one iPhone app. I build Android apps too, and an Android version is quoted as a second sprint once the iPhone app is settled.</dd></div>
+    <div><dt>Do you work with competing products?</dt><dd>I don't take a project that competes with a current client, and code written for one client never goes to another. If there's a conflict, I'll say so before we talk scope.</dd></div>
+  </dl>
+</div></section>
+
+<section class="band contact" id="contact"><div class="wrap">
+  <div>
+    <h2>Tell me about your device</h2>
+    <p>Send a few lines on what the device does and what's missing around it. I reply with whether a sprint fits and which one, and we set up a 30-minute call.</p>
+    <p class="alt" id="alt"></p>
+  </div>
+  <form id="f" novalidate>
+    <div><label for="nm">Your name</label><input id="nm" autocomplete="name" required></div>
+    <div><label for="em">Work email</label><input id="em" type="email" autocomplete="email" required></div>
+    <div><label for="co">Company</label><input id="co" autocomplete="organization"></div>
+    <div><label for="pkg">Interested in</label><select id="pkg"><option>Not sure yet</option><option>Device plan</option><option>Companion app</option><option>Companion app with firmware updates</option><option>Device backend and dashboard</option><option>Something else, please quote</option></select></div>
+    <div class="full"><label for="tx">What does the device do, and what do you need built?</label><textarea id="tx" required></textarea></div>
+    <div class="hp" aria-hidden="true"><label for="web">Leave this empty</label><input id="web" tabindex="-1" autocomplete="off"></div>
+    <div class="full row" style="margin:0"><button class="cta" id="go" type="submit">Send enquiry</button><p id="msg" role="status"></p></div>
+  </form>
+</div></section>
+
+<footer class="band" style="padding-block:24px"><div class="wrap">IoT project sprints · Ravil Khusainov · fixed-price apps and dashboards for connected devices</div></footer>
+
+<script>
+{
+// ---- Fill these in before you put the page online ----
+// FORM_ENDPOINT: the address your form service gives you (for example a Formspree form address).
+// BOOKING: your booking page, starting with https://
+// EMAIL: the address enquiries can also go to.
+const FORM_ENDPOINT = "https://formspree.io/f/mljnjazb";
+const BOOKING = "https://calendar.app.google/RhdX1EESZtyevqgV8";
+const EMAIL = "help+sprints@partof.team";
+// -------------------------------------------------------
+
+const packs = [
+  ["Device plan","A written plan: what runs on the device, in the app and in the cloud, the Bluetooth or network protocol between them, how devices are set up and updated, which device platform to use, and the main risks","1 week","$1,500"],
+  ["Companion app","An iPhone app that finds and pairs with your device over Bluetooth, shows live readings, sends commands and settings, and reconnects by itself, with tests and ready for App Store review","4 weeks","$7,500"],
+  ["Device backend and dashboard","A backend that takes in your devices' data from your device platform, by webhook or MQTT, a device list, stored history, alerts for offline devices and low batteries, and a live web dashboard with sign-in","5 weeks","$12,000"]
+];
+const steps = [
+  ["Call","A 30-minute call to understand your device and what is missing around it."],
+  ["Scope","A one-page scope with the price; 50% is paid up front and 50% on delivery."],
+  ["Weekly builds","A test app through TestFlight, or a private link to the dashboard, every week."],
+  ["Handover","Code in your repository, short docs, and two weeks of fixes after delivery."]
+];
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+document.getElementById("pk").innerHTML = packs.map(p => `<tr><td class="n">${p[0]}</td><td>${p[1]}</td><td class="t">${p[2]}</td><td class="p">${p[3]}</td></tr>`).join("");
+document.getElementById("st").innerHTML = steps.map(s => `<div><i>${s[0]}</i>${s[1]}</div>`).join("");
+
+const bits = [];
+if (/^https:\/\//.test(BOOKING)) bits.push(`Or <a href="${esc(BOOKING)}">book a call directly</a>.`);
+if (EMAIL) bits.push(`You can also write to <a href="mailto:${esc(EMAIL)}">${esc(EMAIL)}</a>.`);
+document.getElementById("alt").innerHTML = bits.join(" ");
+
+const f = document.getElementById("f"), msg = document.getElementById("msg"), go = document.getElementById("go");
+const say = (t, err) => { msg.textContent = t; msg.className = err ? "err" : ""; };
+
+f.addEventListener("submit", async e => {
+  e.preventDefault();
+  const v = id => document.getElementById(id).value.trim();
+  if (v("web")) return; // spam trap
+  const data = { name: v("nm"), email: v("em"), company: v("co"), package: v("pkg"), message: v("tx"), page: "IoT project sprints", subject: "IoT sprint enquiry" };
+  if (!data.name || !data.message || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) { say("Please add your name, a valid email and a few lines about your device.", true); return; }
+  if (!FORM_ENDPOINT) {
+    if (EMAIL) {
+      const body = `Name: ${data.name}\nEmail: ${data.email}\nCompany: ${data.company}\nInterested in: ${data.package}\n\n${data.message}`;
+      location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(data.subject)}&body=${encodeURIComponent(body)}`;
+      say("Your email app should open with the enquiry ready to send.");
+    } else say("The form isn't connected yet.", true);
+    return;
+  }
+  go.disabled = true; say("Sending…");
+  try {
+    const r = await fetch(FORM_ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(data) });
+    if (!r.ok) throw new Error(r.status);
+    f.reset(); say("Thanks, your enquiry was sent. I'll reply by email.");
+  } catch (err) {
+    say(EMAIL ? `That didn't send. Please try again, or write to ${EMAIL}.` : "That didn't send. Please try again in a moment.", true);
+  } finally { go.disabled = false; }
+});
+}
+</script>
+
+</body>
+</html>
